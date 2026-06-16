@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love Me?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .gif-container img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 20px;
+            font-size: 24px;
+        }
+
+        p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+            left: 55%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="gif-container">
+            <!-- You can change these GIF URLs to any cute GIF links you like -->
+            <img id="mainGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3FwYmZxaHdwMXN6OG9wN3FvN3RndmpxbDRwNXZteXN0N3RtZ3Y0ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Cat">
+        </div>
+        <h2 id="question">Do you love me? 🥺</h2>
+        <p id="subtext">Chiku is all yours</p>
+
+        <div class="btn-container">
+            <button id="yesBtn" onclick="selectYes()">Yes</button>
+            <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        const question = document.getElementById('question');
+        const subtext = document.getElementById('subtext');
+        const mainGif = document.getElementById('mainGif');
+        const noBtn = document.getElementById('noBtn');
+
+        // Track how many times they tried to click 'No'
+        let clickCount = 0;
+
+        const phases = [
+            {
+                text: "Please think again! 😮",
+                sub: "itni jaldi na matt bolo 🥺",
+                gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbms5NzN0Z3I3cXp0OHg5b3N6bWxoZzI3YnduOHR6NTN3cnA0djVpMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/gS79870t9isJpldbYF/giphy.gif"
+            },
+            {
+                text: "Ek aur baar Soch lo! 😣",
+                sub: "kyu aisa kar rahi ho Plzzz Man jao 😊",
+                gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWw0eXp0OHR0N3lyMnlydmw4NXpwbHNsOHg1N3VnaDN6am8wczFpciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/9Y5BbDSkSTiY8/giphy.gif"
+            },
+            {
+                text: "Baby Man jao na! Kitna bhav khaogi 😭",
+                sub: "bhut glt baat hai yrr 🥺",
+                gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW0xa2w4dDF4d3B2ZHpxb3V6bHl5NWhidmpxN3F2bXNtNXlybTZpYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/t3sZxY5zS5B0Y/giphy.gif"
+            }
+        ];
+
+        function moveNoButton() {
+            if (clickCount < phases.length) {
+                // Update text and GIF based on the phase sequence
+                question.innerText = phases[clickCount].text;
+                subtext.innerText = phases[clickCount].sub;
+                mainGif.src = phases[clickCount].gif;
+                clickCount++;
+            } else {
+                // Final evasion stage: The button starts dodging the mouse
+                const container = document.querySelector('.container');
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+
+                // Calculate random bounds inside the card container so it doesn't escape the screen
+                const maxX = containerRect.width - btnRect.width - 40;
+                const maxY = containerRect.height - btnRect.height - 150;
+
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY) + 100; // offset down to avoid text overlapping initially
+
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+            }
+        }
+
+        function selectYes() {
+            question.innerText = "I knew it! You Love me a lot ❤️";
+            subtext.innerText = "I love you too! 🥰";
+            mainGif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWd4Z3B4bTJ0YnMxbXl2OHFkbzlyZHlxcXp2M3I0azU0MzdhN29hNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4u8mYYUiBtOh/giphy.gif";
+            
+            // Hide the No button entirely
+            noBtn.style.display = 'none';
+            document.getElementById('yesBtn').style.transform = 'scale(1.2)';
+        }
+    </script>
+</body>
+</html>
